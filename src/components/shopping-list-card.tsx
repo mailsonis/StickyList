@@ -8,8 +8,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Plus, Trash2, Loader2, Check, X, Pencil, Download } from "lucide-react";
 import { toPng } from 'html-to-image';
-import { ShoppingListExport } from "./shopping-list-export";
+import TextareaAutosize from 'react-textarea-autosize';
 
+import { ShoppingListExport } from "./shopping-list-export";
 import {
   Card,
   CardContent,
@@ -126,8 +127,16 @@ export function ShoppingListCard({
   }, [editingItemId, list.items, editItemForm]);
 
   const onSubmit = (data: z.infer<typeof itemFormSchema>) => {
+    if (data.itemName.trim() === '') return;
     onAddItem(list.id, data.itemName);
     form.reset();
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      form.handleSubmit(onSubmit)();
+    }
   };
 
   const handleNameUpdate = (data: z.infer<typeof listNameSchema>) => {
@@ -330,14 +339,21 @@ export function ShoppingListCard({
       <Separator className="my-2 bg-black/10"/>
       <CardFooter className="flex-col items-start gap-2 pt-4">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="flex w-full gap-2">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="flex w-full gap-2 items-start">
             <FormField
               control={form.control}
               name="itemName"
               render={({ field }) => (
                 <FormItem className="flex-1">
                   <FormControl>
-                    <Input placeholder="Novo item..." {...field} className="bg-background/50 border-foreground/20 focus-visible:border-primary border-2 focus-visible:ring-0 focus-visible:ring-offset-0"/>
+                    <TextareaAutosize 
+                      placeholder="Novo item..." 
+                      {...field} 
+                      onKeyDown={handleKeyDown}
+                      className="bg-background/50 border-foreground/20 focus-visible:border-primary border-2 focus-visible:ring-0 focus-visible:ring-offset-0 w-full rounded-md px-3 py-2 text-base resize-none"
+                      minRows={1}
+                      maxRows={10}
+                      />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -364,4 +380,5 @@ export function ShoppingListCard({
   );
 }
 
+    
     
