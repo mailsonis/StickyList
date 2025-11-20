@@ -132,13 +132,6 @@ export function ShoppingListCard({
     form.reset();
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      form.handleSubmit(onSubmit)();
-    }
-  };
-
   const handleNameUpdate = (data: z.infer<typeof listNameSchema>) => {
     onUpdateListName(list.id, data.name);
     setIsEditingName(false);
@@ -348,8 +341,7 @@ export function ShoppingListCard({
                   <FormControl>
                     <TextareaAutosize 
                       placeholder="Novo item..." 
-                      {...field} 
-                      onKeyDown={handleKeyDown}
+                      {...field}
                       className="bg-background/50 border-foreground/20 focus-visible:border-primary border-2 focus-visible:ring-0 focus-visible:ring-offset-0 w-full rounded-md px-3 py-2 text-base resize-none"
                       minRows={1}
                       maxRows={10}
