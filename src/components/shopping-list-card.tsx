@@ -199,7 +199,7 @@ export function ShoppingListCard({
       </div>
     </div>
     <Card
-      className="flex flex-col h-full shadow-lg border-2 border-black/5 transition-all duration-300 ease-in-out hover:shadow-2xl hover:scale-105 hover:!rotate-0"
+      className="group flex flex-col h-full shadow-lg border-2 border-black/5 transition-all duration-300 ease-in-out hover:shadow-2xl hover:scale-105 hover:!rotate-0"
       style={{
         backgroundColor: list.color,
         transform: `rotate(${list.rotation}deg)`,
@@ -229,7 +229,7 @@ export function ShoppingListCard({
             <h2 className="text-3xl font-bold break-words">{list.name}</h2>
           )}
         </div>
-        <div className="flex items-center hidden-export">
+        <div className="flex items-center hidden-export opacity-0 group-hover:opacity-100 transition-opacity">
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setIsEditingName(true)}>
                 <Pencil className="h-5 w-5" />
             </Button>
@@ -258,7 +258,7 @@ export function ShoppingListCard({
         {list.items.length > 0 ? (
           <ul className="space-y-3">
             {list.items.map((item) => (
-              <li key={item.id} className="flex items-start gap-3 group">
+              <li key={item.id} className="flex items-start gap-3 group/item">
                 {editingItemId === item.id ? (
                   <Form {...editItemForm}>
                     <form onSubmit={editItemForm.handleSubmit(handleItemNameUpdate)} className="flex items-center gap-2 w-full">
@@ -294,7 +294,7 @@ export function ShoppingListCard({
                     >
                       <FormattedText text={item.name} />
                     </div>
-                    <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity hidden-export">
+                    <div className="flex items-center opacity-0 group-hover/item:opacity-100 transition-opacity hidden-export">
                       <Button
                         variant="ghost"
                         size="icon"
@@ -379,6 +379,3 @@ export function ShoppingListCard({
     </>
   );
 }
-
-    
-    
